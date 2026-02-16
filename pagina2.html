@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game da Chave</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .key {
+      font-size: 60px;
+      cursor: pointer;
+      transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    }
+
+    .caption {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #1e90ff;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: none;
+    }
+
+    .btn:hover {
+      background-color: #4682b4;
+    }
+  </style>
+</head>
+<body>
+  <div class="key" id="key">🔑</div>
+  <div class="caption" id="caption">A chave fugiu!</div>
+  <button class="btn" id="nextBtn" onclick="location.href='pagina3.html'">Próximo</button>
+
+  <script>
+    const key = document.getElementById('key');
+    const caption = document.getElementById('caption');
+    const nextBtn = document.getElementById('nextBtn');
+
+    key.addEventListener('click', () => {
+      // animação da chave fugindo
+      key.style.transform = 'translateX(200px) translateY(-200px) rotate(360deg)';
+      key.style.opacity = '0';
+
+      // após animação, mostrar legenda e botão
+      setTimeout(() => {
+        caption.style.display = 'block';
+        nextBtn.style.display = 'inline-block';
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
